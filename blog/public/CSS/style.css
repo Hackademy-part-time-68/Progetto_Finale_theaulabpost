@@ -1,0 +1,145 @@
+.title{
+    color: #297eed;
+}
+
+/* Footer Styles */
+.tap-footer {
+    background: linear-gradient(to bottom, #1a1a1a, #000000);
+    color: #ffffff;
+    padding: 3rem 0 1rem;
+    margin-top: 4rem;
+    width: 100%;
+}
+
+.footer-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.tap-footer-brand h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.brand-with-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tap-footer-brand span {
+    color: #ffeb3b;
+}
+
+.tap-footer-brand p {
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+.tap-footer-links h4 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #ffeb3b;
+}
+
+.tap-footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tap-footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.tap-footer-links a {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.tap-footer-links a:hover {
+    color: #ffeb3b;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: #ffeb3b;
+    color: #000000;
+}
+
+.tap-footer-newsletter h4 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #ffeb3b;
+}
+
+.tap-footer-newsletter form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tap-footer-newsletter input[type="email"] {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.tap-footer-newsletter input[type="email"]::placeholder {
+    color: #9ca3af;
+}
+
+.tap-footer-newsletter button {
+    padding: 0.75rem 1.5rem;
+    background-color: #ffeb3b;
+    color: #000000;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.tap-footer-newsletter button:hover {
+    background-color: #ffd700;
+}
+
+.tap-footer-bottom {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #333;
+    color: #ffffff;
+    font-size: 0.9rem;
+}

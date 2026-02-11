@@ -1,0 +1,29 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.email-header {
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.header-row {
+    margin: 5px 0;
+}
+
+.header-label {
+    font-weight: bold;
+    display: inline-block;
+    width: 80px;
+}
+
+.email-body {
+    white-space: pre-wrap;
+    padding: 20px 0;
+}
