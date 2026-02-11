@@ -1,7 +1,7 @@
 <x-layout title="{{ $title }}">
     <div class="container mt-5">
         @if($title)
-            <h1 class="title">{{ $title }}</h1>
+            <h1 class="title chi-siamo-title">{{ $title }}</h1>
         @else
             <h1>Nessun titolo</h1>
         @endif

@@ -2,6 +2,10 @@
     color: #297eed;
 }
 
+.chi-siamo-title{
+    color: #000000;
+}
+
 /* Footer Styles */
 .tap-footer {
     background: linear-gradient(to bottom, #1a1a1a, #000000);
