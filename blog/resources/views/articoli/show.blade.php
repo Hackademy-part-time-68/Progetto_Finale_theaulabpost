@@ -4,7 +4,8 @@
             <div class="col-lg-8 mx-auto">
                 <div class="d-flex justify-content-between align-items-start mb-3">
                     <div>
-                        <span class="badge" style="background-color: #ffeb3b; color: black;">{{ $article->category }}</span>
+                        @php($categoryName = $article->category->name ?? $article->category)
+                        <a href="{{ route('articoli.index', ['category' => $categoryName]) }}" class="badge text-decoration-none" style="background-color: #ffeb3b; color: black;">{{ $categoryName }}</a>
                         @if($article->fact_checked)
                             <span class="badge bg-success ms-2">✓ Verificato</span>
                         @endif
@@ -18,7 +19,7 @@
                 
                 <h1>{{ $article->title }}</h1>
                 <p class="text-muted">
-                    Pubblicato il {{ $article->created_at->format('d/m/Y') }}
+                    Pubblicato il {{ $article->created_at->format('d/m/Y') }} · di {{ $article->user->name ?? 'Anonimo' }}
                 </p>
                 
                 <hr>

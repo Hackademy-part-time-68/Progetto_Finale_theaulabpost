@@ -16,7 +16,10 @@
                 <input type="password" id="password" name="password" class="form-control" required>
             </div>
 
-            <button type="submit" class="btn w-80" style="background-color: #ffeb3b; color: #000;">Accedi</button>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <button type="submit" class="btn text-dark" style="background-color: #ffeb3b; min-width: 180px;">Accedi</button>
+                <a href="{{ route('password.request') }}" class="btn text-dark" style="background-color: #ffeb3b; min-width: 180px;">Recupera credenziali</a>
+            </div>
         </form>
     </div>
 </x-layout>

@@ -1,22 +1,30 @@
-<nav class="shadow-sm" style="background-color: #ffeb3b;">
-    <div class="container-fluid px-4 py-3">
+<nav class="shadow-sm" style="background-color: #ffeb3b; padding: 0;">
+    <div class="container-fluid px-2 py-2">
         <!-- Prima riga: Logo, Link, Ricerca, User Menu -->
-        <div class="d-flex justify-content-between align-items-center">
-            <!-- Logo -->
-            <a href="{{ route('welcome') }}" class="text-dark text-decoration-none">
-                <x-logo style="width: 180px; height: 45px;" />
-            </a>
-            
-            <!-- Link di navigazione -->
-            <div class="d-flex align-items-center gap-4">
-                <a href="{{ route('articoli.index') }}" class="text-dark text-decoration-none fw-bold">Articoli</a>
-                <a href="{{ route('contacts') }}" class="text-dark text-decoration-none fw-bold">Contatti</a>
-                <a href="{{ route('chi_siamo') }}" class="text-dark text-decoration-none fw-bold">Chi Siamo</a>
+        <div class="d-flex align-items-center justify-content-between gap-3">
+            <!-- Logo + Link di navigazione -->
+            <div class="d-flex align-items-center gap-3">
+                <a href="{{ route('welcome') }}" class="text-dark text-decoration-none d-flex align-items-center m-0">
+                    <x-logo style="width: 240px; height: 60px;" />
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="{{ route('articoli.index') }}" class="text-dark text-decoration-none fw-bold">Articoli</a>
+                    <a href="{{ route('contacts') }}" class="text-dark text-decoration-none fw-bold">Contatti</a>
+                    <a href="{{ route('chi_siamo') }}" class="text-dark text-decoration-none fw-bold">Chi Siamo</a>
+                    <a href="{{ route('job.apply.form') }}" class="text-dark text-decoration-none fw-bold">Lavora con noi</a>
+                </div>
             </div>
             
+            @php
+                $categories = \App\Models\Category::query()
+                    ->orderBy('name')
+                    ->get();
+            @endphp
+
             <!-- Barra di ricerca -->
-            <form action="{{ route('articoli.index') }}" method="GET" style="width: 350px;">
-                <div class="input-group">
+            <div class="search-wrapper mx-auto" style="width: 360px;">
+                <form action="{{ route('articoli.index') }}" method="GET">
+                    <div class="input-group">
                     <input type="text" 
                            name="search" 
                            class="form-control border-0 shadow-sm" 
@@ -30,14 +38,35 @@
                             <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
                         </svg>
                     </button>
+                    </div>
+                </form>
+
+                <div class="search-categories-panel">
+                    <div class="search-categories-header">Categorie</div>
+                    <div class="search-categories-list">
+                        <a href="{{ route('articoli.index') }}" class="search-category-chip">Tutte</a>
+                        @forelse($categories as $category)
+                            <a href="{{ route('articoli.index', ['category' => $category->name]) }}" class="search-category-chip">
+                                {{ $category->name }}
+                            </a>
+                        @empty
+                            <span class="text-muted small">Nessuna categoria</span>
+                        @endforelse
+                    </div>
                 </div>
-            </form>
+            </div>
             
             <!-- Menu utente -->
             <div class="d-flex align-items-center gap-3">
                 @auth
                     @if(Auth::user()->is_admin)
                         <a href="{{ route('admin.dashboard') }}" class="text-dark text-decoration-none fw-bold">Admin</a>
+                    @endif
+                    @if(Auth::user()->is_reviewer)
+                        <a href="{{ route('reviewer.dashboard') }}" class="text-dark text-decoration-none fw-bold">Revisore</a>
+                    @endif
+                    @if(Auth::user()->is_writer)
+                        <a href="{{ route('writer.dashboard') }}" class="text-dark text-decoration-none fw-bold">Writer</a>
                     @endif
                     <a href="{{ route('articoli.create') }}" class="text-dark text-decoration-none fw-bold">Crea</a>
                     

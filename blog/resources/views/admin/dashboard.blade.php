@@ -29,6 +29,11 @@
                                     @csrf
                                     <button type="submit" class="btn btn-danger" onclick="return confirm('Sei sicuro di voler rifiutare questo articolo?')">✗ Rifiuta</button>
                                 </form>
+                                <form action="{{ route('articoli.destroy', $article->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Eliminare definitivamente questo articolo?')">🗑️ Elimina</button>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -103,12 +108,127 @@
                                         {{ $article->fact_checked ? 'Rimuovi verifica' : 'Marca verificato' }}
                                     </button>
                                 </form>
+                                <form action="{{ route('articoli.destroy', $article->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Eliminare definitivamente questo articolo?')">🗑️ Elimina</button>
+                                </form>
                             </div>
                         </div>
                     </div>
                 </div>
             @empty
                 <p class="text-muted">Nessun articolo approvato.</p>
+            @endforelse
+        </div>
+
+        <!-- Candidature Lavora con noi -->
+        <div class="mt-5">
+            <h3>Candidature ({{ $jobApplications->count() }})</h3>
+            <p class="text-muted">Assegna un ruolo tra admin, writer o revisionatore</p>
+
+            @forelse($jobApplications as $application)
+                <div class="card mb-3 shadow">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5 class="mb-1">{{ $application->name }}</h5>
+                                <p class="mb-1"><strong>Email:</strong> {{ $application->email }}</p>
+                                <p class="mb-2"><strong>Messaggio:</strong> {{ $application->message }}</p>
+                                @if($application->cv_path)
+                                    <a href="{{ Storage::url($application->cv_path) }}" target="_blank" class="btn btn-sm btn-outline-secondary">Scarica CV</a>
+                                @endif
+                                <div class="mt-2">
+                                    <small class="text-muted">Inviata il {{ $application->created_at->format('d/m/Y H:i') }}</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <form action="{{ route('admin.job-applications.assign-role', $application->id) }}" method="POST">
+                                    @csrf
+                                    <label class="form-label">Ruolo</label>
+                                    <select name="assigned_role" class="form-select mb-2">
+                                        <option value="">Non assegnato</option>
+                                        <option value="admin" @selected($application->assigned_role === 'admin')>Admin</option>
+                                        <option value="writer" @selected($application->assigned_role === 'writer')>Writer</option>
+                                        <option value="revisionatore" @selected($application->assigned_role === 'revisionatore')>Revisionatore</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary w-100">Salva ruolo</button>
+                                </form>
+                                <form action="{{ route('admin.job-applications.reject', $application->id) }}" method="POST" class="mt-2">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-outline-danger w-100" onclick="return confirm('Scartare questa candidatura?')">Scarta candidatura</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <p class="text-muted">Nessuna candidatura ricevuta.</p>
+            @endforelse
+        </div>
+
+        <!-- Gestione categorie -->
+        <div class="mt-5">
+            <h3>Categorie</h3>
+            <form action="{{ route('admin.categories.store') }}" method="POST" class="row g-2 align-items-center mb-3">
+                @csrf
+                <div class="col-md-6">
+                    <input type="text" name="name" class="form-control" placeholder="Nuova categoria" required>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">Aggiungi</button>
+                </div>
+            </form>
+
+            @forelse($categories as $category)
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <form action="{{ route('admin.categories.update', $category->id) }}" method="POST" class="d-flex align-items-center gap-2 flex-grow-1">
+                        @csrf
+                        @method('PUT')
+                        <input type="text" name="name" value="{{ $category->name }}" class="form-control" required>
+                        <button type="submit" class="btn btn-outline-primary">Salva</button>
+                    </form>
+                    <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Eliminare questa categoria?')">Elimina</button>
+                    </form>
+                </div>
+            @empty
+                <p class="text-muted">Nessuna categoria disponibile.</p>
+            @endforelse
+        </div>
+
+        <!-- Gestione tag -->
+        <div class="mt-5">
+            <h3>Tag</h3>
+            <form action="{{ route('admin.tags.store') }}" method="POST" class="row g-2 align-items-center mb-3">
+                @csrf
+                <div class="col-md-6">
+                    <input type="text" name="name" class="form-control" placeholder="Nuovo tag" required>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">Aggiungi</button>
+                </div>
+            </form>
+
+            @forelse($tags as $tag)
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <form action="{{ route('admin.tags.update', $tag->id) }}" method="POST" class="d-flex align-items-center gap-2 flex-grow-1">
+                        @csrf
+                        @method('PUT')
+                        <input type="text" name="name" value="{{ $tag->name }}" class="form-control" required>
+                        <button type="submit" class="btn btn-outline-primary">Salva</button>
+                    </form>
+                    <form action="{{ route('admin.tags.destroy', $tag->id) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Eliminare questo tag?')">Elimina</button>
+                    </form>
+                </div>
+            @empty
+                <p class="text-muted">Nessun tag disponibile.</p>
             @endforelse
         </div>
     </div>

@@ -1,19 +1,27 @@
 <x-layout title="{{ $title }}">
     <div class="container mt-5">
+        @if(session('success'))
+            <div class="alert alert-info">{{ session('success') }}</div>
+        @endif
         <h1>{{ $title }}</h1>
         
-        <div class="row mt-4">
+        <div class="row mt-4 {{ $articles->count() === 1 ? 'justify-content-center' : '' }}">
             @forelse($articles as $article)
-                <div class="col-lg-4 mb-4">
+                <div class="{{ $articles->count() === 1 ? 'col-md-6 col-lg-5' : 'col-md-6 col-lg-4' }} mb-4">
                     <div class="card shadow">
+                        @if($article->image)
+                            <img src="{{ Storage::url($article->image) }}" class="card-img-top" alt="{{ $article->title }}" style="height: 200px; object-fit: cover;">
+                        @endif
                         <div class="card-body">
                             <div>
-                                <span class="badge" style="background-color: #ffeb3b; color: black;">{{ $article->category }}</span>
+                                @php($categoryName = $article->category->name ?? $article->category)
+                                <a href="{{ route('articoli.index', ['category' => $categoryName]) }}" class="badge text-decoration-none" style="background-color: #ffeb3b; color: black;">{{ $categoryName }}</a>
                                 @if($article->fact_checked)
                                     <span class="badge bg-success ms-1">✓ Verificato</span>
                                 @endif
                             </div>
                             <h5 class="card-title mt-2">{{ $article->title }}</h5>
+                            <small class="text-muted">di {{ $article->user->name ?? 'Anonimo' }}</small>
                             <p class="card-text">{{ $article->description }}</p>
                             <a href="{{ route('articoli.show', $article->id) }}" class="btn" style="background-color: #ffeb3b; color: black;">Leggi di più</a>
                         </div>

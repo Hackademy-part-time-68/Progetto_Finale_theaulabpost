@@ -17,23 +17,33 @@
                     </div>
                     
                     <div class="mb-3">
-                        <label for="category" class="form-label">Categoria</label>
-                        <select id="category" name="category" class="form-select @error('category') is-invalid @enderror">
+                        <label for="category_id" class="form-label">Categoria</label>
+                        <select id="category_id" name="category_id" class="form-select @error('category_id') is-invalid @enderror">
                             <option value="">Seleziona una categoria</option>
-                            <option value="Articolo" {{ old('category', $article->category) == 'Articolo' ? 'selected' : '' }}>Articolo</option>
-                            <option value="Elettronica" {{ old('category', $article->category) == 'Elettronica' ? 'selected' : '' }}>Elettronica</option>
-                            <option value="Auto" {{ old('category', $article->category) == 'Auto' ? 'selected' : '' }}>Auto</option>
-                            <option value="Musica" {{ old('category', $article->category) == 'Musica' ? 'selected' : '' }}>Musica</option>
-                            <option value="Abbigliamento" {{ old('category', $article->category) == 'Abbigliamento' ? 'selected' : '' }}>Abbigliamento</option>
-                            <option value="Collezionismo" {{ old('category', $article->category) == 'Collezionismo' ? 'selected' : '' }}>Collezionismo</option>
-                            <option value="News" {{ old('category', $article->category) == 'News' ? 'selected' : '' }}>News</option>
-                            <option value="Servizi" {{ old('category', $article->category) == 'Servizi' ? 'selected' : '' }}>Servizi</option>
-                            <option value="Console e videogiochi" {{ old('category', $article->category) == 'Console e videogiochi' ? 'selected' : '' }}>Console e videogiochi</option>
-                            <option value="Telefonia" {{ old('category', $article->category) == 'Telefonia' ? 'selected' : '' }}>Telefonia</option>
-                            <option value="Altro" {{ old('category', $article->category) == 'Altro' ? 'selected' : '' }}>Altro</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}" {{ old('category_id', $article->category_id) == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
+                            @endforeach
                         </select>
-                        @error('category')
+                        @error('category_id')
                             <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tag</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            @php($selectedTags = old('tags', $article->tags->pluck('id')->toArray()))
+                            @forelse($tags as $tag)
+                                <label class="btn btn-outline-secondary btn-sm">
+                                    <input type="checkbox" name="tags[]" value="{{ $tag->id }}" class="form-check-input me-1" {{ in_array($tag->id, $selectedTags) ? 'checked' : '' }}>
+                                    {{ $tag->name }}
+                                </label>
+                            @empty
+                                <span class="text-muted">Nessun tag disponibile</span>
+                            @endforelse
+                        </div>
+                        @error('tags')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror
                     </div>
                     

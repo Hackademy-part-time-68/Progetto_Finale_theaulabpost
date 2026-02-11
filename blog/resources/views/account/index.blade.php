@@ -27,6 +27,30 @@
                         <button type="submit" class="btn" style="background-color: #dc3545; color: white;">Esci dall'account</button>
                     </form>
                 </div>
+
+                <div class="mt-5">
+                    <h4>Stato dei tuoi annunci</h4>
+
+                    @forelse($articles as $article)
+                        <div class="card mb-2">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ $article->title }}</strong>
+                                    <div class="small text-muted">Creato il {{ $article->created_at->format('d/m/Y H:i') }}</div>
+                                </div>
+                                <div>
+                                    @if($article->approved)
+                                        <span class="badge bg-success">Pubblicato</span>
+                                    @else
+                                        <span class="badge bg-warning text-dark">In revisione</span>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-muted">Non hai ancora creato annunci.</p>
+                    @endforelse
+                </div>
             </div>
         </div>
     </div>

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\JobApplication;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\JobApplicationMail;
 
 class JobApplicationController extends Controller
 {
@@ -32,7 +34,10 @@ class JobApplicationController extends Controller
 
         unset($validated['cv']);
 
-        JobApplication::create($validated);
+        $application = JobApplication::create($validated);
+
+        Mail::to(config('mail.from.address'))
+            ->send(new JobApplicationMail($application));
 
         return redirect()->back()->with('success', 'Candidatura inviata con successo! Ti contatteremo presto.');
     }

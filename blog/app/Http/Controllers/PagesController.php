@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Article;
+use App\Models\Category;
 
 class PagesController extends Controller
 {
     public function showWelcome()
     {
-        $articles = Article::where('approved', true)->latest()->get();
+        $articles = Article::with(['user', 'category', 'tags'])->where('approved', true)->latest()->get();
         
         return view('welcome', [
             'title' => '',
@@ -20,17 +21,23 @@ class PagesController extends Controller
 
     public function showArticles()
     {
-        $articles = [ 
-            1 =>['title' => 'Guida PHP', 'category' => 'sviluppo web', 'visible' => true],
-            2 => ['title' => 'Rotte in Laravel', 'category' => 'sviluppo web','visible' => true],
-            3 => ['title' => 'Flex in CSS', 'category' => 'sviluppo web', 'visible' => true],
-            4 => ['title' => 'Introduzione a JS', 'category' => 'sviluppo web', 'visible' => true],
-          ];
-    
-          return view('articles', [
-             'title' => 'articoli',
-             'articles' => $articles,
-         ]);
+        $category = request('category');
+        $query = Article::with(['user', 'category', 'tags'])->where('approved', true);
+
+        if ($category) {
+            $query->where(function ($q) use ($category) {
+                $q->whereHas('category', function ($cq) use ($category) {
+                    $cq->where('name', $category);
+                })->orWhere('category', $category);
+            });
+        }
+
+        $articles = $query->latest()->get();
+
+        return view('articles', [
+            'title' => $category ? 'Categoria: ' . $category : 'Articoli',
+            'articles' => $articles,
+        ]);
     }
 
 

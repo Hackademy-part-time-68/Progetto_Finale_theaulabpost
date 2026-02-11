@@ -43,7 +43,7 @@
 
         <div class="tap-footer-links"></div>
           <h5>Lavora con noi</h5>
-          <p>Se sei interessato a lavorare con noi, inviaci la tua candidatura a <a href="mailto:jobs@aulabpost.com">jobs@aulabpost.com</a></p>
+          <p>Se sei interessato a lavorare con noi, invia la tua candidatura da <a href="{{ route('job.apply.form') }}">questa pagina</a>.</p>
         </div>
 
 

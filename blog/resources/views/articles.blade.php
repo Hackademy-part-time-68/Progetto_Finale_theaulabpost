@@ -7,16 +7,21 @@
         @endif
 
         <div class="mt-5">
-            <div class="row">
-                @foreach($articles as $id => $article)
-                    @if($article['visible'])
-                        <x-card 
-                            category="{{ $article['category'] }}"
-                            title="{{ $article['title'] }}"
-                            url="{{ route('guidaphp', ['id' => $id]) }}"
-                        />
-                    @endif
-                @endforeach
+            <div class="row {{ $articles->count() === 1 ? 'justify-content-center' : '' }}">
+                @forelse($articles as $article)
+                    @php($categoryName = $article->category->name ?? $article->category)
+                    <x-card 
+                        class="{{ $articles->count() === 1 ? 'col-md-6 col-lg-5' : 'col-md-6 col-lg-4' }}"
+                        category="{{ $categoryName }}"
+                        title="{{ $article->title }}"
+                        author="{{ $article->user->name ?? 'Anonimo' }}"
+                        url="{{ route('articles.show', $article->id) }}"
+                    />
+                @empty
+                    <div class="col-12">
+                        <p class="text-muted">Nessun articolo disponibile al momento.</p>
+                    </div>
+                @endforelse
             </div>
         </div>
     </div>

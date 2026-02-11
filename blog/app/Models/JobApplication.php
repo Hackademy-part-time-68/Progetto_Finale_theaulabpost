@@ -10,6 +10,7 @@ class JobApplication extends Model
         'name',
         'email',
         'message',
-        'cv_path'
+        'cv_path',
+        'assigned_role'
     ];
 }

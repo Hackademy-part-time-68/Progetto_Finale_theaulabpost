@@ -143,3 +143,58 @@
     color: #ffffff;
     font-size: 0.9rem;
 }
+
+/* Search categories dropdown */
+.search-wrapper {
+    position: relative;
+}
+
+.search-categories-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    display: none;
+    z-index: 2000;
+}
+
+.search-wrapper:focus-within .search-categories-panel,
+.search-wrapper:hover .search-categories-panel {
+    display: block;
+}
+
+.search-categories-header {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.search-categories-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.search-category-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #111827;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.search-category-chip:hover {
+    background: #ffeb3b;
+    color: #000000;
+}

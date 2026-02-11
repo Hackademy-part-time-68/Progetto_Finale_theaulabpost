@@ -14,6 +14,14 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <x-anonimo-navbar />
+    @if(isset($publishedNotifications) && $publishedNotifications->count())
+        <div class="container mt-3">
+            <div class="alert alert-success">
+                Hai {{ $publishedNotifications->count() }} annuncio/i pubblicato/i!
+                <a href="{{ route('account') }}" class="alert-link">Vedi dettagli</a>
+            </div>
+        </div>
+    @endif
     <main class="flex-grow-1">
         {{ $slot }}
     </main>
