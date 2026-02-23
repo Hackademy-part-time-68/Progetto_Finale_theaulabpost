@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -39,5 +40,14 @@ class Article extends Model
     public function reports(): HasMany
     {
         return $this->hasMany(Report::class);
+    }
+
+    public function getReadingTimeAttribute(): int
+    {
+        $text = strip_tags(($this->body ?? '') . ' ' . ($this->description ?? ''));
+        $words = Str::wordCount($text);
+        $minutes = (int) ceil($words / 200);
+
+        return max(1, $minutes);
     }
 }

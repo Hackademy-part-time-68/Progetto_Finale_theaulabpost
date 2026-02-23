@@ -44,10 +44,11 @@ class PagesController extends Controller
 
      public function chiSiamo()
        {
-         $peoples = [
-            1 => ['name' => 'Alessandro', 'role' => 'Sviluppatore', 'visible' => true],
-            2 => ['name' => 'Francesco', 'role' => 'Designer', 'visible' => true],
-         ];
+            $peoples = [
+                1 => ['name' => 'Corrado', 'role' => 'Proprietario del sito e Chief Executive Officer di The Aulab Post', 'visible' => true],
+                2 => ['name' => 'Marta', 'role' => 'Editor professionista e revisionatrice degli articoli di The Aulab Post', 'visible' => true],
+                3 => ['name' => 'Sara', 'role' => 'Articolista freelance e writer di The Aulab Post', 'visible' => true],
+            ];
      
          return view('chi_siamo', [
              'title' => 'Chi Siamo',
@@ -76,8 +77,9 @@ class PagesController extends Controller
       public function alessandro($id)
       {
         $peoples = [
-            1 => ['name' => 'Alessandro', 'role' => 'Sviluppatore', 'visible' => true, 'content' => '<p>Sviluppatore web con esperienza in Laravel e PHP.</p>'],
-            2 => ['name' => 'Francesco', 'role' => 'Designer', 'visible' => true, 'content' => '<p>Designer creativo specializzato in UI/UX.</p>'],
+            1 => ['name' => 'Corrado', 'role' => 'Proprietario del sito e Chief Executive Officer di The Aulab Post', 'visible' => true, 'content' => '<p>Proprietario del sito e Chief Executive Officer di The Aulab Post.</p>'],
+            2 => ['name' => 'Marta', 'role' => 'Editor professionista e revisionatrice degli articoli di The Aulab Post', 'visible' => true, 'content' => '<p>Editor professionista e revisionatrice degli articoli di The Aulab Post.</p>'],
+            3 => ['name' => 'Sara', 'role' => 'Articolista freelance e writer di The Aulab Post', 'visible' => true, 'content' => '<p>Articolista freelance e writer di The Aulab Post.</p>'],
         ];
         
         return view('alessandro', [

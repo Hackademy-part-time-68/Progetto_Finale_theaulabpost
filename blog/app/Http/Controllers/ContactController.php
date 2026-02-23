@@ -13,7 +13,7 @@ class ContactController extends Controller
     public function showContacts()
     {
         return view('contacts', [
-            'title' => 'contacts',
+            'title' => 'Contattaci',
         ]);
     }
 

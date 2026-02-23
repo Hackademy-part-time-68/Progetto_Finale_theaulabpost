@@ -16,8 +16,8 @@
 }
 
 .footer-container {
-    max-width: 100%;
-    margin: 0;
+    max-width: 1200px;
+    margin: 0 auto;
     padding: 0 2rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -27,14 +27,29 @@
 .tap-footer-brand h2 {
     font-size: 1.5rem;
     font-weight: bold;
+    margin-top: 0;
     margin-bottom: 0.5rem;
     color: #ffffff;
 }
 
 .brand-with-logo {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+    display: block;
+}
+
+.tap-footer .brand-with-logo::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.tap-footer .footer-logo-wrap {
+    float: left;
+    width: 90px;
+    height: 90px;
+    margin-right: 1rem;
+    shape-outside: circle(50%);
+    -webkit-shape-outside: circle(50%);
+    border-radius: 50%;
 }
 
 .tap-footer-brand span {
@@ -51,6 +66,63 @@
     font-weight: bold;
     margin-bottom: 1rem;
     color: #ffeb3b;
+}
+
+.footer-support-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-support-icon {
+    display: inline-flex;
+    width: 14px;
+    height: 14px;
+    color: #ffeb3b;
+}
+
+.footer-support-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.footer-links-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-links-icon {
+    display: inline-flex;
+    width: 1.35em;
+    height: 1.35em;
+    color: #ffeb3b;
+}
+
+.footer-links-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.footer-follow-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-follow-icon {
+    display: inline-flex;
+    width: 1.35em;
+    height: 1.35em;
+    color: #ffeb3b;
+}
+
+.footer-follow-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
 }
 
 .tap-footer-links ul {
@@ -73,6 +145,15 @@
     color: #ffeb3b;
 }
 
+.tap-footer-center {
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.tap-footer-center h5 {
+    color: #ffeb3b;
+}
+
 .social-icons {
     display: flex;
     gap: 1rem;
@@ -92,9 +173,80 @@
     transition: background-color 0.3s ease;
 }
 
+.social-icons a svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
 .social-icons a:hover {
     background-color: #ffeb3b;
     color: #000000;
+}
+
+.footer-visit {
+    margin-top: 1rem;
+}
+
+.footer-visit-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffeb3b;
+    margin-bottom: 0.25rem;
+}
+
+.footer-visit-icon {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+}
+
+.footer-visit-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+/* Home cards: uniform content height */
+.home-article-card .card-img-wrapper {
+    height: 200px;
+    overflow: hidden;
+    border-top-left-radius: 0.375rem;
+    border-top-right-radius: 0.375rem;
+}
+
+.home-article-card .card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.home-article-card .card-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f1f5f9;
+}
+
+.home-article-card .card-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    min-height: 3rem;
+}
+
+.home-article-card .card-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    min-height: 4.5rem;
+}
+
+.home-article-card .home-card-meta {
+    min-height: 2.6rem;
 }
 
 .tap-footer-newsletter h4 {

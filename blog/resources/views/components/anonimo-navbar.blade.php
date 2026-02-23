@@ -22,7 +22,7 @@
             @endphp
 
             <!-- Barra di ricerca -->
-            <div class="search-wrapper mx-auto" style="width: 360px;">
+            <div class="search-wrapper mx-auto" style="width: 650px;">
                 <form action="{{ route('articoli.index') }}" method="GET">
                     <div class="input-group">
                     <input type="text" 
@@ -71,11 +71,21 @@
                     <a href="{{ route('articoli.create') }}" class="text-dark text-decoration-none fw-bold">Crea</a>
                     
                     <div class="dropdown">
-                        <a href="#" class="text-dark text-decoration-none fw-bold dropdown-toggle" id="accountDropdown" data-bs-toggle="dropdown">
-                            Account
+                        <a href="#" class="text-dark text-decoration-none fw-bold dropdown-toggle d-inline-flex align-items-center gap-1" id="accountDropdown" data-bs-toggle="dropdown">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                            </svg>
+                            <span>Account</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdown">
-                            <li><a class="dropdown-item" href="{{ route('account') }}">Profilo</a></li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('account') }}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                        <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                                    </svg>
+                                    <span>Profilo</span>
+                                </a>
+                            </li>
                             <li><hr class="dropdown-divider"></li>
                             <li class="dropdown-header">I miei articoli</li>
                             @php
@@ -98,13 +108,15 @@
                             @empty
                                 <li class="dropdown-item text-muted">Nessun articolo</li>
                             @endforelse
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form action="/logout" method="POST" class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item">Logout</button>
+                                </form>
+                            </li>
                         </ul>
                     </div>
-                    
-                    <form action="/logout" method="POST" class="d-inline">
-                        @csrf
-                        <button type="submit" class="btn btn-link text-dark text-decoration-none fw-bold p-0">Logout</button>
-                    </form>
                 @else
                     <a href="{{ route('register') }}" class="text-dark text-decoration-none fw-bold">Registrati</a>
                     <a href="{{ route('login') }}" class="text-dark text-decoration-none fw-bold">Login</a>

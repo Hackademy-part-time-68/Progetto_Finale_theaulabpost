@@ -15,6 +15,7 @@
                         category="{{ $categoryName }}"
                         title="{{ $article->title }}"
                         author="{{ $article->user->name ?? 'Anonimo' }}"
+                        reading-time="{{ $article->reading_time }}"
                         url="{{ route('articles.show', $article->id) }}"
                     />
                 @empty

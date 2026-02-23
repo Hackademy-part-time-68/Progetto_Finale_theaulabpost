@@ -10,11 +10,11 @@
             <div class="row">
                 @foreach($peoples as $id => $people)
                     @if($people['visible'])
-                    <div class="col-lg-4 pb-4">
-                        <div class="p-4 mb-4 shadow rounded" style="background-color: #ffeb3b; color: #000;">
-                            <small class="text-dark">{{ $people['role'] }}</small>
+                    <div class="col-lg-4 pb-4 d-flex">
+                        <div class="p-4 mb-4 shadow rounded w-100 h-100 d-flex flex-column" style="background-color: #ffeb3b; color: #000;">
                             <h4>{{ $people['name'] }}</h4>
-                            <div class="mt-5 text-end">
+                            <small class="text-dark">{{ $people['role'] }}</small>
+                            <div class="mt-auto text-end">
                                 <a href="{{ route('alessandro', ['id' => $id]) }}" class="text-dark fw-bold">Leggi di più</a>
                             </div>
                         </div>

@@ -7,8 +7,8 @@
         
         <div class="row mt-4 {{ $articles->count() === 1 ? 'justify-content-center' : '' }}">
             @forelse($articles as $article)
-                <div class="{{ $articles->count() === 1 ? 'col-md-6 col-lg-5' : 'col-md-6 col-lg-4' }} mb-4">
-                    <div class="card shadow">
+                <div class="{{ $articles->count() === 1 ? 'col-md-6 col-lg-5' : 'col-md-6 col-lg-4' }} mb-4 d-flex">
+                    <div class="card shadow w-100 h-100 d-flex flex-column">
                         @if($article->image)
                             <img src="{{ Storage::url($article->image) }}" class="card-img-top" alt="{{ $article->title }}" style="height: 200px; object-fit: cover;">
                         @endif
@@ -23,7 +23,10 @@
                             <h5 class="card-title mt-2">{{ $article->title }}</h5>
                             <small class="text-muted">di {{ $article->user->name ?? 'Anonimo' }}</small>
                             <p class="card-text">{{ $article->description }}</p>
-                            <a href="{{ route('articoli.show', $article->id) }}" class="btn" style="background-color: #ffeb3b; color: black;">Leggi di più</a>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <a href="{{ route('articoli.show', $article->id) }}" class="btn" style="background-color: #ffeb3b; color: black;">Leggi di più</a>
+                                <small class="text-secondary">{{ $article->reading_time }} min di lettura</small>
+                            </div>
                         </div>
                     </div>
                 </div>

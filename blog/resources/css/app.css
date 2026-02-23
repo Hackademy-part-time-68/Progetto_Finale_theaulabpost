@@ -3,3 +3,44 @@
 .test-title {
     color: rgb(84, 130, 200);
 }
+
+.home-article-card {
+    height: 100%;
+}
+
+.home-article-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.home-article-card .card-title {
+    line-height: 1.3;
+    min-height: calc(1.3em * 2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.home-article-card .card-text {
+    line-height: 1.4;
+    min-height: calc(1.4em * 3);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.article-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.article-card-title {
+    line-height: 1.3;
+    min-height: calc(1.3em * 2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

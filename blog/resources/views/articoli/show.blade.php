@@ -19,7 +19,7 @@
                 
                 <h1>{{ $article->title }}</h1>
                 <p class="text-muted">
-                    Pubblicato il {{ $article->created_at->format('d/m/Y') }} · di {{ $article->user->name ?? 'Anonimo' }}
+                    Pubblicato il {{ $article->created_at->format('d/m/Y') }} · di {{ $article->user->name ?? 'Anonimo' }} · {{ $article->reading_time }} min di lettura
                 </p>
                 
                 <hr>
